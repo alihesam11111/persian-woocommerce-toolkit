@@ -43,6 +43,7 @@ jobs:
   wordpress-runtime:
     name: WordPress and WooCommerce runtime
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -103,7 +104,7 @@ jobs:
           zip -qr dist/persian-woocommerce-toolkit.zip . \
             -x './.git/*' './.github/*' './docs/*' \
                './README.md' './CONTRIBUTING.md' './SECURITY.md' \
-               './LICENSE-REVIEW.md' './.gitignore' './.editorconfig' './dist/*'
+               './LICENSE-REVIEW.md' './.gitignore' './.editorconfig' './.wp-env.json' './dist/*'
           unzip -l dist/persian-woocommerce-toolkit.zip
       - name: Upload installable theme ZIP
         uses: actions/upload-artifact@v4
