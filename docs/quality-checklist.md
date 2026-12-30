@@ -35,6 +35,9 @@ Use this checklist on a disposable WordPress installation. Do not test checkout 
 ## Automated checks
 - [ ] PHP syntax workflow passes
 - [ ] JavaScript syntax workflow passes
+- [ ] Isolated WordPress and WooCommerce runtime workflow passes
+- [ ] WordPress Theme Check report reviewed
+- [ ] Installable ZIP artifact is generated only after all quality jobs pass
 - [ ] WordPress Theme Check review
 - [ ] No secrets, personal data, or private commercial logic
 - [ ] Third-party asset and dependency license review
