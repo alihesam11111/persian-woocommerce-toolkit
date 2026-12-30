@@ -66,6 +66,9 @@ jobs:
           npx --yes @wordpress/env run cli wp cli has-command theme-check
       - name: Create disposable shop and product fixtures
         run: |
+          npx --yes @wordpress/env run cli wp site switch-language fa_IR
+          npx --yes @wordpress/env run cli wp option update blogname "فروشگاه آزمایشی"
+          npx --yes @wordpress/env run cli wp option update blogdescription "پیش‌نمایش آزمایشی قالب فارسی و ووکامرس"
           SHOP_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
           npx --yes @wordpress/env run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
           npx --yes @wordpress/env run cli wp option update woocommerce_coming_soon no
@@ -78,6 +81,7 @@ jobs:
           done
           test -s front-page.html
           grep -qi '<html' front-page.html
+          grep -qi 'dir="rtl"' front-page.html
       - name: Verify WooCommerce shop HTTP response
         run: |
           npx --yes @wordpress/env run cli wp eval '$products = wc_get_products( array( "limit" => 10, "status" => "publish", "return" => "ids" ) ); echo "Published product IDs: " . implode( ",", $products ) . "\\n"; if ( ! $products ) { fwrite( STDERR, "WooCommerce product query returned no products.\\n" ); exit( 1 ); }'
@@ -94,7 +98,7 @@ jobs:
           fi
       - name: Capture desktop and mobile previews
         run: |
-          npx --yes playwright install chromium
+          npx --yes playwright install --with-deps chromium
           npx --yes playwright screenshot --browser chromium --viewport-size="1200,900" http://localhost:8888/ screenshot.png
           npx --yes playwright screenshot --browser chromium --viewport-size="390,844" http://localhost:8888/ mobile-preview.png
           test -s screenshot.png
