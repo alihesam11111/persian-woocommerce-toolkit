@@ -28,7 +28,7 @@ get_header();
 				</article>
 			<?php endwhile; ?>
 		</div>
-		<nav class="pwt-pagination" aria-label="<?php esc_attr_e( 'صفحه‌بندی نتایج', 'persian-woocommerce-toolkit' ); ?>">
+		<div class="pwt-pagination">
 			<?php
 			the_posts_pagination(
 				array(
@@ -38,7 +38,7 @@ get_header();
 				)
 			);
 			?>
-		</nav>
+		</div>
 	<?php else : ?>
 		<p><?php esc_html_e( 'نتیجه‌ای پیدا نشد. عبارت دیگری را جست‌وجو کنید.', 'persian-woocommerce-toolkit' ); ?></p>
 		<?php get_search_form(); ?>
