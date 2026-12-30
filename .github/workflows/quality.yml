@@ -101,11 +101,11 @@ jobs:
       - name: Verify WooCommerce shop HTTP response
         run: |
           for attempt in {1..10}; do
-            if curl --fail --silent --show-error "http://localhost:8888/?post_type=product" -o shop.html; then break; fi
+            if curl --location --fail --silent --show-error "http://localhost:8888/?post_type=product" -o shop.html; then break; fi
             sleep 2
           done
           test -s shop.html
-          grep -q 'PWT Smoke Product' shop.html
+          grep -qi 'PWT Smoke Product' shop.html
       - name: Upload Theme Check report
         if: always()
         uses: actions/upload-artifact@v4
