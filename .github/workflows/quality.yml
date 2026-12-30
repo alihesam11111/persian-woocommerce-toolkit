@@ -133,12 +133,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build theme archive
         run: |
-          mkdir -p dist
-          zip -qr dist/persian-woocommerce-toolkit.zip . \
-            -x './.git/*' './.github/*' './docs/*' \
-               './README.md' './CONTRIBUTING.md' './SECURITY.md' \
-               './LICENSE-REVIEW.md' './.gitignore' './.editorconfig' './.wp-env.json' './dist/*'
+          mkdir -p dist/package/persian-woocommerce-toolkit
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='docs/' \
+            --exclude='README.md' \
+            --exclude='CONTRIBUTING.md' \
+            --exclude='SECURITY.md' \
+            --exclude='LICENSE-REVIEW.md' \
+            --exclude='.gitignore' \
+            --exclude='.editorconfig' \
+            --exclude='.wp-env.json' \
+            --exclude='dist/' \
+            ./ dist/package/persian-woocommerce-toolkit/
+          (cd dist/package && zip -qr ../persian-woocommerce-toolkit.zip persian-woocommerce-toolkit)
           unzip -l dist/persian-woocommerce-toolkit.zip
+          unzip -Z1 dist/persian-woocommerce-toolkit.zip | grep -qx 'persian-woocommerce-toolkit/style.css'
+          unzip -Z1 dist/persian-woocommerce-toolkit.zip | grep -qx 'persian-woocommerce-toolkit/functions.php'
       - name: Upload installable theme ZIP
         uses: actions/upload-artifact@v4
         with:
