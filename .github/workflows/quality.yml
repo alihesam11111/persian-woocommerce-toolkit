@@ -64,27 +64,6 @@ jobs:
           npx --yes @wordpress/env run cli wp plugin is-active theme-check.latest-stable || npx --yes @wordpress/env run cli wp plugin activate theme-check.latest-stable
           npx --yes @wordpress/env run cli wp plugin get theme-check.latest-stable --field=version
           npx --yes @wordpress/env run cli wp cli has-command theme-check
-      - name: Run WordPress Theme Check
-        run: |
-          npx --yes @wordpress/env run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json || true
-          node -e '
-            const fs = require("node:fs");
-            const report = JSON.parse(fs.readFileSync("theme-check.json", "utf8"));
-            const allowed = [
-              "License: is missing from your style.css header.",
-              "License URI: is missing from your style.css header.",
-              "No screenshot detected! Please include a screenshot.png or screenshot.jpg."
-            ];
-            const blocking = report.filter(item =>
-              item.type === "REQUIRED" && !allowed.includes(item.value)
-            );
-            if (blocking.length) {
-              console.error("Blocking Theme Check findings:");
-              for (const item of blocking) console.error("- " + item.value);
-              process.exit(1);
-            }
-            console.log("Theme Check completed; only documented private-preview exceptions may remain.");
-          '
       - name: Create disposable shop and product fixtures
         run: |
           SHOP_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
@@ -113,6 +92,43 @@ jobs:
             grep -Eo '<title>[^<]*</title>|<h[1-3][^>]*>[^<]*</h[1-3]>' shop.html | head -20 || true
             exit 1
           fi
+      - name: Capture desktop and mobile previews
+        run: |
+          npx --yes playwright install chromium
+          npx --yes playwright screenshot --browser chromium --viewport-size="1200,900" http://localhost:8888/ screenshot.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="390,844" http://localhost:8888/ mobile-preview.png
+          test -s screenshot.png
+          test -s mobile-preview.png
+      - name: Run WordPress Theme Check
+        run: |
+          npx --yes @wordpress/env run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json || true
+          node -e '
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync("theme-check.json", "utf8"));
+            const allowed = [
+              "License: is missing from your style.css header.",
+              "License URI: is missing from your style.css header."
+            ];
+            const blocking = report.filter(item =>
+              item.type === "REQUIRED" && !allowed.includes(item.value)
+            );
+            if (blocking.length) {
+              console.error("Blocking Theme Check findings:");
+              for (const item of blocking) console.error("- " + item.value);
+              process.exit(1);
+            }
+            console.log("Theme Check completed; license metadata remains an explicit private-preview release blocker.");
+          '
+      - name: Upload visual preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-preview-screenshots
+          path: |
+            screenshot.png
+            mobile-preview.png
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload Theme Check report
         if: always()
         uses: actions/upload-artifact@v4
@@ -131,6 +147,11 @@ jobs:
     needs: [php-lint, javascript-check, wordpress-runtime]
     steps:
       - uses: actions/checkout@v4
+      - name: Download generated theme screenshot
+        uses: actions/download-artifact@v4
+        with:
+          name: theme-preview-screenshots
+          path: ./theme-preview
       - name: Build theme archive
         run: |
           mkdir -p dist/package/persian-woocommerce-toolkit
@@ -146,7 +167,9 @@ jobs:
             --exclude='.editorconfig' \
             --exclude='.wp-env.json' \
             --exclude='dist/' \
+            --exclude='mobile-preview.png' \
             ./ dist/package/persian-woocommerce-toolkit/
+          cp theme-preview/screenshot.png dist/package/persian-woocommerce-toolkit/screenshot.png
           (cd dist/package && zip -qr ../persian-woocommerce-toolkit.zip persian-woocommerce-toolkit)
           unzip -l dist/persian-woocommerce-toolkit.zip
           unzip -Z1 dist/persian-woocommerce-toolkit.zip | grep -qx 'persian-woocommerce-toolkit/style.css'
