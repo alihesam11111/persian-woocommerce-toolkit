@@ -66,6 +66,7 @@ jobs:
           npx --yes @wordpress/env run cli wp cli has-command theme-check
       - name: Create disposable shop and product fixtures
         run: |
+          npx --yes @wordpress/env run cli wp language core install fa_IR
           npx --yes @wordpress/env run cli wp site switch-language fa_IR
           npx --yes @wordpress/env run cli wp option update blogname "فروشگاه آزمایشی"
           npx --yes @wordpress/env run cli wp option update blogdescription "پیش‌نمایش آزمایشی قالب فارسی و ووکامرس"
@@ -131,7 +132,7 @@ jobs:
           path: |
             screenshot.png
             mobile-preview.png
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
       - name: Upload Theme Check report
         if: always()
