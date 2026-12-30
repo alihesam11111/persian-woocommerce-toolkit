@@ -8,7 +8,7 @@ get_header();
 $has_sidebar = is_active_sidebar( 'pwt-blog-sidebar' );
 ?>
 <div class="pwt-container pwt-section<?php echo $has_sidebar ? ' pwt-content-layout' : ''; ?>">
-<main class="pwt-content-main">
+<div class="pwt-content-main">
 <?php if ( have_posts() ) : ?>
 <div class="pwt-post-grid">
 <?php while ( have_posts() ) : the_post(); ?>
@@ -23,7 +23,7 @@ $has_sidebar = is_active_sidebar( 'pwt-blog-sidebar' );
 <?php else : ?>
 <p><?php esc_html_e( 'محتوایی برای نمایش وجود ندارد.', 'persian-woocommerce-toolkit' ); ?></p>
 <?php endif; ?>
-</main>
+</div>
 <?php if ( $has_sidebar ) { get_sidebar(); } ?>
 </div>
 <?php get_footer(); ?>
