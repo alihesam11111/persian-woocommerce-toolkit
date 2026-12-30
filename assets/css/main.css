@@ -27,6 +27,12 @@
 .pwt-search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .pwt-search input{min-width:14rem;padding:.7rem;border:1px solid var(--pwt-color-border);border-radius:.5rem}
 .woocommerce ul.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.woocommerce ul.products.columns-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.woocommerce ul.products.columns-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.woocommerce ul.products.columns-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.woocommerce ul.products.columns-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.woocommerce ul.products.columns-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.woocommerce ul.products.columns-6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .woocommerce ul.products::before,.woocommerce ul.products::after{display:none}
 .woocommerce ul.products li.product{float:none;width:auto!important;margin:0!important;padding:1rem;background:#fff;border:1px solid var(--pwt-color-border);border-radius:var(--pwt-radius)}
 .woocommerce div.product div.images img{border-radius:var(--pwt-radius)}
