@@ -1,12 +1,21 @@
-# License decision required
+# License and release-readiness record
 
-This repository is a private development preview. No license has been selected or granted.
+## License decision
 
-Before changing repository visibility to Public, the maintainer must:
-1. Confirm ownership or redistribution permission for all source code, names, images, fonts, and assets.
-2. Choose and approve a license. MIT is an option only if broad reuse and sublicensing are intended.
-3. Add the complete license text and update README and theme metadata.
-4. Review dependencies and third-party assets for compatible licenses.
-5. Run a final secret and personal-data scan.
+With maintainer authorization, this project is licensed under the GNU General Public License, version 2 or (at your option) any later version: `GPL-2.0-or-later`.
 
-Until these steps are complete, do not describe this repository as open source and do not redistribute its contents.
+- The complete license text is in the repository-root `LICENSE` file.
+- WordPress theme metadata and the readme declare the same license.
+- This is a strong copyleft license. Distribution of covered modified/derived works carries source and same-license obligations under its terms.
+- The repository remains private. Adding a license does not publish the repository or authorize changing its visibility.
+
+## Remaining release gates
+
+Before any public release or directory submission:
+1. Confirm that the maintainer owns or has permission to license every source file, name, image, font, and other asset included.
+2. Review all third-party dependencies and assets for license compatibility and preserve required notices.
+3. Run a final secret and personal-data scan.
+4. Complete runtime, accessibility, compatibility, and security testing on supported WordPress/PHP/WooCommerce versions.
+5. Review the final Theme Check report and package contents.
+
+Do not change repository visibility or publish a release without a separate explicit publication instruction.
