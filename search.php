@@ -8,7 +8,7 @@ get_header();
 $has_sidebar = is_active_sidebar( 'pwt-blog-sidebar' );
 ?>
 <div class="pwt-container pwt-section<?php echo $has_sidebar ? ' pwt-content-layout' : ''; ?>">
-<main class="pwt-content-main">
+<div class="pwt-content-main">
 <header class="pwt-section__heading">
 <h1><?php printf( esc_html__( 'نتایج جست‌وجو برای: %s', 'persian-woocommerce-toolkit' ), '<span>' . esc_html( get_search_query() ) . '</span>' ); ?></h1>
 </header>
@@ -34,7 +34,7 @@ $has_sidebar = is_active_sidebar( 'pwt-blog-sidebar' );
 <p><?php esc_html_e( 'نتیجه‌ای پیدا نشد. عبارت دیگری را جست‌وجو کنید.', 'persian-woocommerce-toolkit' ); ?></p>
 <?php get_search_form(); ?>
 <?php endif; ?>
-</main>
+</div>
 <?php if ( $has_sidebar ) { get_sidebar(); } ?>
 </div>
 <?php get_footer(); ?>
