@@ -1,0 +1,24 @@
+/*
+Theme Name: Persian WooCommerce Toolkit
+Theme URI: https://github.com/alihesam11111/persian-woocommerce-toolkit
+Author: Persian WooCommerce Toolkit Contributors
+Description: A lightweight, accessible, RTL-ready starter theme for WordPress and WooCommerce.
+Version: 0.1.0
+Requires at least: 6.4
+Requires PHP: 8.0
+License: License pending maintainer approval
+Text Domain: persian-woocommerce-toolkit
+Tags: e-commerce, rtl-language-support, accessibility-ready, custom-logo, custom-menu
+*/
+:root{color-scheme:light;--pwt-color-text:#20232a;--pwt-color-muted:#687080;--pwt-color-surface:#fff;--pwt-color-background:#f5f6f8;--pwt-color-border:#e2e5ea;--pwt-color-accent:#b42335;--pwt-radius:.75rem;--pwt-container:72rem;--pwt-shadow:0 .5rem 1.75rem rgb(20 25 35 / 7%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pwt-color-background);color:var(--pwt-color-text);font-family:Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.8}
+a{color:var(--pwt-color-accent);text-underline-offset:.18em}
+img{max-width:100%;height:auto}
+button,input,select,textarea{font:inherit}
+button,input[type=submit],.button,.wp-element-button{border:0;border-radius:999px;background:var(--pwt-color-accent);color:#fff;cursor:pointer;padding:.7rem 1.2rem}
+:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.screen-reader-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;inset-block-start:.5rem;inset-inline-start:.5rem;z-index:1000;padding:.75rem 1rem;background:#fff;transform:translateY(-150%)}
+.skip-link:focus{transform:translateY(0)}
