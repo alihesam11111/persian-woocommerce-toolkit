@@ -30,6 +30,9 @@ function pwt_enqueue_assets() {
 	wp_enqueue_style( 'pwt-theme-style', get_stylesheet_uri(), array(), PWT_VERSION );
 	wp_enqueue_style( 'pwt-main', get_theme_file_uri( '/assets/css/main.css' ), array( 'pwt-theme-style' ), PWT_VERSION );
 	wp_enqueue_script( 'pwt-navigation', get_theme_file_uri( '/assets/js/main.js' ), array(), PWT_VERSION, true );
+	if ( class_exists( 'WooCommerce' ) ) {
+		wp_enqueue_style( 'pwt-woocommerce', get_theme_file_uri( '/assets/css/woocommerce.css' ), array( 'pwt-main' ), PWT_VERSION );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'pwt_enqueue_assets' );
 
@@ -38,3 +41,5 @@ function pwt_body_classes( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'pwt_body_classes' );
+
+require_once get_template_directory() . '/inc/woocommerce.php';

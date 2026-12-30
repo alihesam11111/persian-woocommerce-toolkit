@@ -34,3 +34,15 @@
 @media(max-width:800px){.pwt-post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr))}.pwt-menu-toggle{display:inline-flex}.pwt-navigation{display:none;position:absolute;inset-block-start:100%;inset-inline:0;padding:1rem;background:#fff;border-bottom:1px solid var(--pwt-color-border)}.pwt-navigation.is-open{display:block}.pwt-navigation ul{flex-direction:column}.pwt-header{position:relative}.pwt-footer__inner{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.pwt-post-grid{grid-template-columns:1fr}.woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr))}.pwt-section{padding-block:2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Content and search layouts */
+.pwt-search-results{display:grid;gap:1.25rem}
+.pwt-search-result{display:grid;grid-template-columns:minmax(7rem,12rem) minmax(0,1fr);gap:1.25rem;align-items:start;padding:1rem;background:#fff;border:1px solid var(--pwt-color-border);border-radius:var(--pwt-radius)}
+.pwt-search-result__image img{display:block;width:100%;height:auto;object-fit:cover}
+.pwt-pagination{display:flex;flex-wrap:wrap;gap:.5rem;margin-block-start:2rem}
+.pwt-pagination .page-numbers{display:inline-flex;min-width:2.5rem;min-height:2.5rem;align-items:center;justify-content:center;padding:.4rem .75rem;border:1px solid var(--pwt-color-border);border-radius:.5rem;text-decoration:none}
+.pwt-pagination .current{background:var(--pwt-color-accent);color:#fff;border-color:var(--pwt-color-accent)}
+.pwt-comments{margin-block-start:3rem;padding-block-start:2rem;border-block-start:1px solid var(--pwt-color-border)}
+.pwt-comments ol{padding-inline-start:1.5rem}
+.pwt-comment{margin-block:1rem;padding:1rem;background:#fff;border:1px solid var(--pwt-color-border);border-radius:var(--pwt-radius)}
+@media(max-width:600px){.pwt-search-result{grid-template-columns:1fr}.pwt-search-result__image{max-width:14rem}}
