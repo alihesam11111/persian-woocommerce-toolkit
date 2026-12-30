@@ -3,7 +3,7 @@
 A clean, accessible, RTL-ready WordPress and WooCommerce starter theme.
 یک نقطه شروع سبک و توسعه‌پذیر برای ساخت فروشگاه‌های فارسی و راست‌چین.
 
-> Private development preview. No public license has been selected or granted. Do not redistribute this code. Public release is not authorized.
+> **License:** GNU General Public License v2 or later (`GPL-2.0-or-later`). See [LICENSE](LICENSE). The repository remains private until a separate publication decision.
 
 ## Included
 - RTL-friendly WordPress theme foundations and standard templates.
@@ -35,4 +35,4 @@ Run PHP syntax checks for all PHP files and node --check assets/js/main.js.
 This project contains generic storefront presentation only. It excludes private Easy Bizy business rules, customer/supplier data, pricing and margin logic, partner-specific prices, accounting, procurement, and multi-warehouse inventory workflows.
 
 ## License
-Pending maintainer decision. See LICENSE-REVIEW.md. No open-source license is granted by this private preview.
+This project is licensed under the GNU General Public License v2 or later. Redistribution and modified distributions must comply with its terms. See [LICENSE](LICENSE) and [LICENSE-REVIEW.md](LICENSE-REVIEW.md).
