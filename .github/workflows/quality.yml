@@ -61,8 +61,8 @@ jobs:
       - name: Ensure Theme Check is installed and active
         run: |
           npx --yes @wordpress/env run cli wp plugin list --format=table
-          npx --yes @wordpress/env run cli wp plugin is-active theme-check || npx --yes @wordpress/env run cli wp plugin activate theme-check
-          npx --yes @wordpress/env run cli wp plugin get theme-check --field=version
+          npx --yes @wordpress/env run cli wp plugin is-active theme-check.latest-stable || npx --yes @wordpress/env run cli wp plugin activate theme-check.latest-stable
+          npx --yes @wordpress/env run cli wp plugin get theme-check.latest-stable --field=version
           npx --yes @wordpress/env run cli wp cli has-command theme-check
       - name: Run WordPress Theme Check
         run: |
