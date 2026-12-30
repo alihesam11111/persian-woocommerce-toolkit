@@ -55,11 +55,15 @@ jobs:
         run: |
           npx --yes @wordpress/env run cli wp theme activate persian-woocommerce-toolkit
           npx --yes @wordpress/env run cli wp eval 'if (!class_exists("WooCommerce")) { fwrite(STDERR, "WooCommerce did not load.\\n"); exit(1); } $theme = wp_get_theme(); if ($theme->get_stylesheet() !== "persian-woocommerce-toolkit") { fwrite(STDERR, "Unexpected active theme.\\n"); exit(1); } echo "Theme and WooCommerce loaded successfully.\\n";'
-      - name: Diagnose active theme files and Theme Check installation
+      - name: Diagnose active theme files
         run: |
           npx --yes @wordpress/env run cli wp eval '$theme = wp_get_theme(); echo "Stylesheet: " . $theme->get_stylesheet() . "\\n"; echo "Theme root: " . get_theme_root( $theme->get_stylesheet() ) . "\\n"; echo "Theme directory: " . get_stylesheet_directory() . "\\n"; foreach ( array( "functions.php", "single.php", "readme.txt", "style.css" ) as $file ) { echo $file . ": " . ( file_exists( get_stylesheet_directory() . "/" . $file ) ? "present" : "MISSING" ) . "\\n"; }'
+      - name: Ensure Theme Check is installed and active
+        run: |
+          npx --yes @wordpress/env run cli wp plugin list --format=table
+          npx --yes @wordpress/env run cli wp plugin is-active theme-check || npx --yes @wordpress/env run cli wp plugin activate theme-check
           npx --yes @wordpress/env run cli wp plugin get theme-check --field=version
-          npx --yes @wordpress/env run cli wp theme-check run --help
+          npx --yes @wordpress/env run cli wp cli has-command theme-check
       - name: Run WordPress Theme Check
         run: |
           npx --yes @wordpress/env run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json || true
