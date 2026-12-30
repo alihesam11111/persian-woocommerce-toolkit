@@ -6,7 +6,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 get_header();
 ?>
-<div class="pwt-container pwt-section">
+<div class="pwt-container pwt-section pwt-content-layout">\n<main class="pwt-content-main">
 <?php if ( have_posts() ) : ?><div class="pwt-post-grid">
 <?php while ( have_posts() ) : the_post(); ?><article <?php post_class( 'pwt-card' ); ?>>
 <?php if ( has_post_thumbnail() ) : ?><a href="<?php the_permalink(); ?>"><?php the_post_thumbnail( 'large' ); ?></a><?php endif; ?>
