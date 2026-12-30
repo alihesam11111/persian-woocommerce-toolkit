@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Check JavaScript syntax
         run: node --check assets/js/main.js
 
@@ -48,22 +48,22 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Start isolated WordPress environment
         run: npx --yes @wordpress/env start
       - name: Activate the theme and verify WooCommerce
         run: |
-          npx wp-env run cli wp theme activate persian-woocommerce-toolkit
-          npx wp-env run cli wp eval 'if (!class_exists("WooCommerce")) { fwrite(STDERR, "WooCommerce did not load.\n"); exit(1); } $theme = wp_get_theme(); if ($theme->get_stylesheet() !== "persian-woocommerce-toolkit") { fwrite(STDERR, "Unexpected active theme.\n"); exit(1); } echo "Theme and WooCommerce loaded successfully.\n";'
+          npx --yes @wordpress/env run cli wp theme activate persian-woocommerce-toolkit
+          npx --yes @wordpress/env run cli wp eval 'if (!class_exists("WooCommerce")) { fwrite(STDERR, "WooCommerce did not load.\n"); exit(1); } $theme = wp_get_theme(); if ($theme->get_stylesheet() !== "persian-woocommerce-toolkit") { fwrite(STDERR, "Unexpected active theme.\n"); exit(1); } echo "Theme and WooCommerce loaded successfully.\n";'
       - name: Run WordPress Theme Check
-        run: npx wp-env run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json
+        run: npx --yes @wordpress/env run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json
       - name: Create disposable shop and product fixtures
         run: |
-          SHOP_ID=$(npx wp-env run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
-          npx wp-env run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
-          PRODUCT_ID=$(npx wp-env run cli wp post create --post_type=product --post_status=publish --post_title="PWT Smoke Product" --porcelain)
-          npx wp-env run cli wp post meta update "$PRODUCT_ID" _regular_price 19.99
-          npx wp-env run cli wp post meta update "$PRODUCT_ID" _price 19.99
+          SHOP_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
+          npx --yes @wordpress/env run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
+          PRODUCT_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=product --post_status=publish --post_title="PWT Smoke Product" --porcelain)
+          npx --yes @wordpress/env run cli wp post meta update "$PRODUCT_ID" _regular_price 19.99
+          npx --yes @wordpress/env run cli wp post meta update "$PRODUCT_ID" _price 19.99
       - name: Verify front page HTTP response
         run: |
           for attempt in {1..10}; do
@@ -90,7 +90,7 @@ jobs:
           retention-days: 7
       - name: Stop isolated WordPress environment
         if: always()
-        run: npx wp-env stop
+        run: npx --yes @wordpress/env stop
 
   theme-package:
     name: Build installable theme ZIP
