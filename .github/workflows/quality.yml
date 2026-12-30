@@ -97,13 +97,40 @@ jobs:
             grep -Eo '<title>[^<]*</title>|<h[1-3][^>]*>[^<]*</h[1-3]>' shop.html | head -20 || true
             exit 1
           fi
-      - name: Capture desktop and mobile previews
+      - name: Capture previews and run browser smoke tests
         run: |
-          npx --yes playwright install --with-deps chromium
-          npx --yes playwright screenshot --browser chromium --viewport-size="1200,900" http://localhost:8888/ screenshot.png
-          npx --yes playwright screenshot --browser chromium --viewport-size="390,844" http://localhost:8888/ mobile-preview.png
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          npx playwright screenshot --browser chromium --viewport-size="1200,900" http://localhost:8888/ screenshot.png
+          npx playwright screenshot --browser chromium --viewport-size="390,844" http://localhost:8888/ mobile-preview.png
           test -s screenshot.png
           test -s mobile-preview.png
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+            await page.goto('http://localhost:8888/', { waitUntil: 'networkidle' });
+            const direction = await page.locator('html').getAttribute('dir');
+            if (direction !== 'rtl') throw new Error('Homepage is not rendered RTL.');
+            let overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+            if (overflow) throw new Error('Desktop layout has horizontal overflow.');
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.reload({ waitUntil: 'networkidle' });
+            overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+            if (overflow) throw new Error('Mobile layout has horizontal overflow.');
+            const toggle = page.locator('.pwt-menu-toggle');
+            const navigation = page.locator('.pwt-navigation');
+            await toggle.click();
+            if (await toggle.getAttribute('aria-expanded') !== 'true') throw new Error('Mobile menu did not expand.');
+            if (!(await navigation.isVisible())) throw new Error('Expanded mobile navigation is not visible.');
+            await page.keyboard.press('Escape');
+            if (await toggle.getAttribute('aria-expanded') !== 'false') throw new Error('Escape did not close the mobile menu.');
+            if (await navigation.isVisible()) throw new Error('Mobile navigation remained visible after Escape.');
+            await browser.close();
+            console.log('RTL, desktop/mobile overflow, menu toggle and Escape checks passed.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
       - name: Run WordPress Theme Check
         run: |
           npx --yes @wordpress/env run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json || true
