@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 get_header();
 ?>
-<section class="pwt-container pwt-section">
+<div class="pwt-container pwt-section pwt-content-layout">\n<section class="pwt-content-main">
 	<header class="pwt-section__heading">
 		<h1><?php printf( esc_html__( 'نتایج جست‌وجو برای: %s', 'persian-woocommerce-toolkit' ), '<span>' . esc_html( get_search_query() ) . '</span>' ); ?></h1>
 	</header>
