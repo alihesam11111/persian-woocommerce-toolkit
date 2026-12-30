@@ -101,7 +101,7 @@ jobs:
       - name: Verify WooCommerce shop HTTP response
         run: |
           for attempt in {1..10}; do
-            if curl --fail --silent --show-error "http://localhost:8888/?page_id=$SHOP_ID" -o shop.html; then break; fi
+            if curl --fail --silent --show-error "http://localhost:8888/?post_type=product" -o shop.html; then break; fi
             sleep 2
           done
           test -s shop.html
