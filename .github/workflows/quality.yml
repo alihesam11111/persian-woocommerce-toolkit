@@ -133,10 +133,12 @@ jobs:
             if (await navigation.isVisible()) throw new Error('Mobile navigation remained visible after Escape.');
             const searchResponse = await page.goto('http://localhost:8888/?s=pwt-smoke-query', { waitUntil: 'networkidle' });
             if (!searchResponse || searchResponse.status() !== 200) throw new Error('Search page HTTP check failed.');
-            if (!(await page.locator('main.pwt-content-main').count())) throw new Error('Search template main content is missing.');
+            if (!(await page.locator('div.pwt-content-main').count())) throw new Error('Search template content container is missing.');
+            if (await page.locator('main main').count()) throw new Error('Search template contains nested main landmarks.');
             const archiveResponse = await page.goto('http://localhost:8888/?cat=1', { waitUntil: 'networkidle' });
             if (!archiveResponse || archiveResponse.status() !== 200) throw new Error('Archive page HTTP check failed.');
-            if (!(await page.locator('main.pwt-content-main').count())) throw new Error('Archive template main content is missing.');
+            if (!(await page.locator('div.pwt-content-main').count())) throw new Error('Archive template content container is missing.');
+            if (await page.locator('main main').count()) throw new Error('Archive template contains nested main landmarks.');
             const notFoundResponse = await page.goto('http://localhost:8888/pwt-nonexistent-smoke-route/', { waitUntil: 'networkidle' });
             if (!notFoundResponse || notFoundResponse.status() !== 404) throw new Error('404 route did not return HTTP 404.');
             if (!(await page.locator('.pwt-not-found').count())) throw new Error('404 template content is missing.');
