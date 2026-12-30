@@ -40,6 +40,42 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check assets/js/main.js
 
+  wordpress-runtime:
+    name: WordPress and WooCommerce runtime
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Start isolated WordPress environment
+        run: npx --yes @wordpress/env start
+      - name: Activate the theme and verify WooCommerce
+        run: |
+          npx wp-env run cli wp theme activate persian-woocommerce-toolkit
+          npx wp-env run cli wp eval 'if (!class_exists("WooCommerce")) { fwrite(STDERR, "WooCommerce did not load.\\n"); exit(1); } $theme = wp_get_theme(); if ($theme->get_stylesheet() !== "persian-woocommerce-toolkit") { fwrite(STDERR, "Unexpected active theme.\\n"); exit(1); } echo "Theme and WooCommerce loaded successfully.\\n";'
+      - name: Run WordPress Theme Check
+        run: npx wp-env run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json
+      - name: Verify front page HTTP response
+        run: |
+          for attempt in {1..10}; do
+            if curl --fail --silent --show-error http://localhost:8888/ -o front-page.html; then break; fi
+            sleep 2
+          done
+          test -s front-page.html
+          grep -qi '<html' front-page.html
+      - name: Upload Theme Check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wordpress-theme-check-report
+          path: theme-check.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Stop isolated WordPress environment
+        if: always()
+        run: npx wp-env stop
+
   theme-package:
     name: Build installable theme ZIP
     runs-on: ubuntu-latest
