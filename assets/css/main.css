@@ -60,3 +60,30 @@
 .pwt-comments .comment-author{font-weight:700}
 .pwt-comments .comment-content{margin-block:.75rem}
 .pwt-comments .reply{font-size:.9rem}
+
+
+/* Blog content and optional widget sidebar. */
+.pwt-content-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+	gap: 2rem;
+	align-items: start;
+}
+.pwt-content-main {
+	min-width: 0;
+}
+.pwt-sidebar {
+	min-width: 0;
+	padding: 1.25rem;
+	border: 1px solid var(--pwt-border, #e5e7eb);
+	border-radius: var(--pwt-radius, 12px);
+	background: var(--pwt-surface, #fff);
+}
+.pwt-sidebar .widget + .widget {
+	margin-top: 1.5rem;
+}
+@media (max-width: 800px) {
+	.pwt-content-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
