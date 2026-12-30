@@ -100,12 +100,18 @@ jobs:
           grep -qi '<html' front-page.html
       - name: Verify WooCommerce shop HTTP response
         run: |
+          npx --yes @wordpress/env run cli wp eval '$products = wc_get_products( array( "limit" => 10, "status" => "publish", "return" => "ids" ) ); echo "Published product IDs: " . implode( ",", $products ) . "\\n"; if ( ! $products ) { fwrite( STDERR, "WooCommerce product query returned no products.\\n" ); exit( 1 ); }'
           for attempt in {1..10}; do
             if curl --location --fail --silent --show-error "http://localhost:8888/?post_type=product" -o shop.html; then break; fi
             sleep 2
           done
           test -s shop.html
-          grep -qi 'PWT Smoke Product' shop.html
+          if ! grep -qi 'PWT Smoke Product' shop.html; then
+            echo "Product title was not present in the shop response."
+            echo "Response size: $(wc -c < shop.html) bytes"
+            grep -Eo '<title>[^<]*</title>|<h[1-3][^>]*>[^<]*</h[1-3]>' shop.html | head -20 || true
+            exit 1
+          fi
       - name: Upload Theme Check report
         if: always()
         uses: actions/upload-artifact@v4
