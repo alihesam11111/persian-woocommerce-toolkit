@@ -1,5 +1,9 @@
 name: Theme quality checks
 
+concurrency:
+  group: theme-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -127,6 +131,15 @@ jobs:
             await page.keyboard.press('Escape');
             if (await toggle.getAttribute('aria-expanded') !== 'false') throw new Error('Escape did not close the mobile menu.');
             if (await navigation.isVisible()) throw new Error('Mobile navigation remained visible after Escape.');
+            const searchResponse = await page.goto('http://localhost:8888/?s=pwt-smoke-query', { waitUntil: 'networkidle' });
+            if (!searchResponse || searchResponse.status() !== 200) throw new Error('Search page HTTP check failed.');
+            if (!(await page.locator('main.pwt-content-main').count())) throw new Error('Search template main content is missing.');
+            const archiveResponse = await page.goto('http://localhost:8888/?cat=1', { waitUntil: 'networkidle' });
+            if (!archiveResponse || archiveResponse.status() !== 200) throw new Error('Archive page HTTP check failed.');
+            if (!(await page.locator('main.pwt-content-main').count())) throw new Error('Archive template main content is missing.');
+            const notFoundResponse = await page.goto('http://localhost:8888/pwt-nonexistent-smoke-route/', { waitUntil: 'networkidle' });
+            if (!notFoundResponse || notFoundResponse.status() !== 404) throw new Error('404 route did not return HTTP 404.');
+            if (!(await page.locator('.pwt-not-found').count())) throw new Error('404 template content is missing.');
             await browser.close();
             console.log('RTL, desktop/mobile overflow, menu toggle and Escape checks passed.');
           })().catch(error => { console.error(error); process.exit(1); });
@@ -170,19 +183,13 @@ jobs:
           node -e '
             const fs = require("node:fs");
             const report = JSON.parse(fs.readFileSync("theme-check.json", "utf8"));
-            const allowed = [
-              "License: is missing from your style.css header.",
-              "License URI: is missing from your style.css header."
-            ];
-            const blocking = report.filter(item =>
-              item.type === "REQUIRED" && !allowed.includes(item.value)
-            );
+            const blocking = report.filter(item => item.type === "REQUIRED");
             if (blocking.length) {
               console.error("Blocking Theme Check findings:");
               for (const item of blocking) console.error("- " + item.value);
               process.exit(1);
             }
-            console.log("Theme Check completed; license metadata remains an explicit private-preview release blocker.");
+            console.log("Theme Check completed with no REQUIRED findings.");
           '
       - name: Upload visual preview screenshots
         if: always()
