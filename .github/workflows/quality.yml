@@ -172,6 +172,7 @@ jobs:
             --exclude='.wp-env.json' \
             --exclude='dist/' \
             --exclude='mobile-preview.png' \
+            --exclude='theme-preview/' \
             ./ dist/package/persian-woocommerce-toolkit/
           cp theme-preview/screenshot.png dist/package/persian-woocommerce-toolkit/screenshot.png
           (cd dist/package && zip -qr ../persian-woocommerce-toolkit.zip persian-woocommerce-toolkit)
