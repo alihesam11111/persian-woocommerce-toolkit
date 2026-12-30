@@ -89,6 +89,7 @@ jobs:
         run: |
           SHOP_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
           npx --yes @wordpress/env run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
+          npx --yes @wordpress/env run cli wp option update woocommerce_coming_soon no
           npx --yes @wordpress/env run cli wp eval '$product = new WC_Product_Simple(); $product->set_name( "PWT Smoke Product" ); $product->set_regular_price( "19.99" ); $product->set_status( "publish" ); $product->set_catalog_visibility( "visible" ); $product->save(); echo "Created WooCommerce product ID: " . $product->get_id() . "\\n";'
       - name: Verify front page HTTP response
         run: |
