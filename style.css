@@ -6,9 +6,8 @@ Description: A lightweight, accessible, RTL-ready starter theme for WordPress an
 Version: 0.1.0
 Requires at least: 6.4
 Requires PHP: 8.0
-License: License pending maintainer approval
 Text Domain: persian-woocommerce-toolkit
-Tags: e-commerce, rtl-language-support, accessibility-ready, custom-logo, custom-menu
+Tags: e-commerce, rtl-language-support, custom-logo, custom-menu
 */
 :root{color-scheme:light;--pwt-color-text:#20232a;--pwt-color-muted:#687080;--pwt-color-surface:#fff;--pwt-color-background:#f5f6f8;--pwt-color-border:#e2e5ea;--pwt-color-accent:#b42335;--pwt-radius:.75rem;--pwt-container:72rem;--pwt-shadow:0 .5rem 1.75rem rgb(20 25 35 / 7%)}
 *{box-sizing:border-box}
