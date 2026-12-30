@@ -1,0 +1,17 @@
+<?php
+/**
+ * Main fallback template.
+ * @package Persian_WooCommerce_Toolkit
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+get_header();
+?>
+<div class="pwt-container pwt-section">
+<?php if ( have_posts() ) : ?><div class="pwt-post-grid">
+<?php while ( have_posts() ) : the_post(); ?><article <?php post_class( 'pwt-card' ); ?>>
+<?php if ( has_post_thumbnail() ) : ?><a href="<?php the_permalink(); ?>"><?php the_post_thumbnail( 'large' ); ?></a><?php endif; ?>
+<h2 class="pwt-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><div><?php the_excerpt(); ?></div>
+</article><?php endwhile; ?></div><?php the_posts_pagination(); ?>
+<?php else : ?><p><?php esc_html_e( 'محتوایی برای نمایش وجود ندارد.', 'persian-woocommerce-toolkit' ); ?></p><?php endif; ?>
+</div>
+<?php get_footer(); ?>
