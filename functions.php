@@ -4,7 +4,7 @@
  * @package Persian_WooCommerce_Toolkit
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'PWT_VERSION', '0.1.0' );
+define( 'PWT_VERSION', '0.2.0' );
 
 function pwt_setup() {
 	load_theme_textdomain( 'persian-woocommerce-toolkit', get_template_directory() . '/languages' );
