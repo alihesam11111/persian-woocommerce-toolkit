@@ -5,8 +5,8 @@
     "."
   ],
   "plugins": [
-    "woocommerce",
-    "theme-check"
+    "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip",
+    "https://downloads.wordpress.org/plugin/theme-check.latest-stable.zip"
   ],
   "port": 8888,
   "config": {
