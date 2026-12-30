@@ -11,7 +11,8 @@ A clean, accessible, RTL-ready WordPress and WooCommerce starter theme.
 - Responsive layout, keyboard focus, reduced-motion support.
 - Accessible mobile navigation.
 - Generic product/category sections powered by WooCommerce shortcodes.
-- GitHub Actions checks for PHP and JavaScript syntax.
+- GitHub Actions checks for PHP and JavaScript syntax, WordPress Theme Check, and isolated WordPress/WooCommerce smoke tests.
+- Automated installable theme ZIP artifact after all quality jobs pass.
 
 ## Requirements
 - WordPress 6.4+
