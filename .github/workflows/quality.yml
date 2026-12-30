@@ -73,7 +73,7 @@ jobs:
           SHOP_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
           npx --yes @wordpress/env run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
           npx --yes @wordpress/env run cli wp option update woocommerce_coming_soon no
-          npx --yes @wordpress/env run cli wp eval '$product = new WC_Product_Simple(); $product->set_name( "PWT Smoke Product" ); $product->set_regular_price( "19.99" ); $product->set_status( "publish" ); $product->set_catalog_visibility( "visible" ); $product->save(); echo "Created WooCommerce product ID: " . $product->get_id() . "\\n";'
+          npx --yes @wordpress/env run cli wp eval '$product = new WC_Product_Simple(); $product->set_name( "PWT Smoke Product" ); $product->set_regular_price( "19.99" ); $product->set_status( "publish" ); $product->set_catalog_visibility( "visible" ); $product->save(); file_put_contents( "product-url.txt", get_permalink( $product->get_id() ) ); echo "Created WooCommerce product ID: " . $product->get_id() . "\\n"; foreach ( array( "cart" => "سبد خرید", "checkout" => "تسویه حساب", "myaccount" => "حساب کاربری" ) as $key => $title ) { $existing = wc_get_page_id( $key ); $page_id = $existing > 0 ? $existing : wp_insert_post( array( "post_title" => $title, "post_name" => $key, "post_status" => "publish", "post_type" => "page" ) ); update_option( "woocommerce_" . $key . "_page_id", $page_id ); } update_option( "woocommerce_enable_myaccount_registration", "yes" ); update_option( "woocommerce_enable_guest_checkout", "yes" );'
       - name: Verify front page HTTP response
         run: |
           for attempt in {1..10}; do
@@ -129,6 +129,40 @@ jobs:
             if (await navigation.isVisible()) throw new Error('Mobile navigation remained visible after Escape.');
             await browser.close();
             console.log('RTL, desktop/mobile overflow, menu toggle and Escape checks passed.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - name: Verify product, cart, checkout and account flows in Chromium
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const fs = require('node:fs');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+            const productUrl = fs.readFileSync('product-url.txt', 'utf8').trim();
+            if (!productUrl) throw new Error('Product fixture URL is missing.');
+            let response = await page.goto(productUrl, { waitUntil: 'networkidle' });
+            if (!response || response.status() !== 200) throw new Error('Product page HTTP check failed.');
+            if (!(await page.getByText('PWT Smoke Product', { exact: false }).count())) throw new Error('Product title is missing.');
+            const add = page.locator('form.cart button.single_add_to_cart_button');
+            if (!(await add.count())) throw new Error('Add-to-cart button is missing.');
+            await add.first().click();
+            response = await page.goto('http://localhost:8888/cart/', { waitUntil: 'networkidle' });
+            if (!response || response.status() !== 200) throw new Error('Cart page HTTP check failed.');
+            if (!(await page.getByText('PWT Smoke Product', { exact: false }).count())) throw new Error('Cart does not contain the test product.');
+            response = await page.goto('http://localhost:8888/checkout/', { waitUntil: 'networkidle' });
+            if (!response || response.status() !== 200) throw new Error('Checkout page HTTP check failed.');
+            if (!(await page.locator('form.checkout, .woocommerce-checkout').count())) throw new Error('Checkout form is missing.');
+            response = await page.goto('http://localhost:8888/my-account/', { waitUntil: 'networkidle' });
+            if (!response || response.status() !== 200) throw new Error('Account page HTTP check failed.');
+            if (!(await page.locator('form.woocommerce-form-login, .woocommerce-MyAccount-content, .woocommerce form').count())) throw new Error('Account login/content form is missing.');
+            for (const url of [productUrl, 'http://localhost:8888/cart/', 'http://localhost:8888/checkout/', 'http://localhost:8888/my-account/']) {
+              await page.setViewportSize({ width: 390, height: 844 });
+              await page.goto(url, { waitUntil: 'networkidle' });
+              if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw new Error('Mobile horizontal overflow at ' + url);
+            }
+            await browser.close();
+            console.log('Product, cart, checkout and account rendering plus mobile overflow passed. No order/payment submitted.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
       - name: Run WordPress Theme Check
