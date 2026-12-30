@@ -89,9 +89,7 @@ jobs:
         run: |
           SHOP_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
           npx --yes @wordpress/env run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
-          PRODUCT_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=product --post_status=publish --post_title="PWT Smoke Product" --porcelain)
-          npx --yes @wordpress/env run cli wp post meta update "$PRODUCT_ID" _regular_price 19.99
-          npx --yes @wordpress/env run cli wp post meta update "$PRODUCT_ID" _price 19.99
+          npx --yes @wordpress/env run cli wp eval '$product = new WC_Product_Simple(); $product->set_name( "PWT Smoke Product" ); $product->set_regular_price( "19.99" ); $product->set_status( "publish" ); $product->set_catalog_visibility( "visible" ); $product->save(); echo "Created WooCommerce product ID: " . $product->get_id() . "\\n";'
       - name: Verify front page HTTP response
         run: |
           for attempt in {1..10}; do
@@ -103,7 +101,7 @@ jobs:
       - name: Verify WooCommerce shop HTTP response
         run: |
           for attempt in {1..10}; do
-            if curl --fail --silent --show-error "http://localhost:8888/?post_type=product" -o shop.html; then break; fi
+            if curl --fail --silent --show-error "http://localhost:8888/?page_id=$SHOP_ID" -o shop.html; then break; fi
             sleep 2
           done
           test -s shop.html
