@@ -1,0 +1,56 @@
+name: گزارش اشکال
+description: گزارش یک مشکل قابل بازتولید در پوسته
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "لطفاً پیش از ارسال، نسخه‌های محیط و مراحل بازتولید را آماده کنید. اطلاعات خصوصی یا داده مشتری ارسال نکنید."
+  - type: textarea
+    id: summary
+    attributes:
+      label: شرح مشکل
+      description: چه اتفاقی افتاد و انتظار داشتید چه اتفاقی بیفتد؟
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: مراحل بازتولید
+      placeholder: |
+        1. زبان سایت را فارسی کنید
+        2. وارد صفحه فروشگاه شوید
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: wordpress
+    attributes:
+      label: نسخه WordPress
+    validations:
+      required: true
+  - type: input
+    id: php
+    attributes:
+      label: نسخه PHP
+    validations:
+      required: true
+  - type: input
+    id: woocommerce
+    attributes:
+      label: نسخه WooCommerce (در صورت نصب)
+  - type: dropdown
+    id: locale
+    attributes:
+      label: زبان و جهت سایت
+      options:
+        - فارسی (RTL)
+        - انگلیسی (LTR)
+        - زبان دیگر
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: شواهد و پیام خطا
+      description: پیام خطا یا تصویر بدون اطلاعات شخصی را اضافه کنید.
