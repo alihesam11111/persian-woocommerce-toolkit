@@ -1,7 +1,7 @@
 # Source-level security and supply-chain review
 
 Review date: 2026-12-31  
-Reviewed revision: `7514dfc6e9d9b04c639b96f04ec9c62a5a8630ef`
+Reviewed revision: `4ed963a5decefa877cd07b7b892d8bca7d5b3216`
 
 ## Scope
 
@@ -18,25 +18,27 @@ This is a manual source review of the theme files and the GitHub Actions workflo
 - The theme's WooCommerce integration is presentation-only; checkout and cart behavior are delegated to WooCommerce.
 - The mobile-navigation script only changes its own DOM state and ARIA attributes; it does not transmit data or load remote code.
 
-### CI and dependency-chain risks
+### CI and dependency-chain controls
 
-- GitHub Actions are referenced by mutable version tags (for example, `actions/checkout@v4` and `actions/upload-artifact@v4`), not immutable commit SHAs. A compromised or retagged upstream action could therefore affect CI.
-- CI invokes floating package versions through `npx --yes @wordpress/env`, `npm install --no-save playwright`, and the latest stable Theme Check plugin. These inputs are not locked to reviewed versions in this repository.
-- The repository does not currently provide a dependency lockfile or an automated dependency vulnerability report for these CI tools.
+- GitHub Actions are pinned to verified full commit SHAs in `.github/workflows/quality.yml`; the upstream release labels are retained as comments.
+- The CI command-line tools are pinned to `@wordpress/env@12.4.1` and `playwright@1.66.1`.
+- The isolated WordPress test environment pins WooCommerce to `11.4.2` and Theme Check to `20260901` via versioned WordPress.org plugin archives.
+- Dependabot is configured for weekly GitHub Actions dependency update proposals.
+- The repository does not yet have an npm manifest/lockfile for the CI tools. Their transitive npm dependency trees are therefore not fully locked, and Dependabot is not configured for npm in this repository.
+- No secret-scanning or dependency-vulnerability scan result is claimed by this review.
 
-These are supply-chain hardening opportunities, not evidence that a dependency is currently compromised.
+These controls reduce mutable top-level inputs but do not prove that dependencies are vulnerability-free or that CI is fully reproducible.
 
 ## Required follow-up before production or public distribution
 
-1. Pin every third-party GitHub Action to a verified full commit SHA and document the upstream release.
-2. Pin CI npm and WordPress tooling versions; use a reviewed lockfile where practical.
-3. Run secret scanning and dependency vulnerability scanning with supported tooling, then review the actual reports.
-4. Complete a manual review of ownership and license compatibility for every bundled asset and any future third-party dependency.
-5. Test supported WordPress, PHP, WooCommerce, browser, RTL/LTR, keyboard, and assistive-technology combinations on a separate staging installation.
-6. Review production hosting, HTTPS, backups, update policy, payment provider, and WooCommerce configuration independently of the theme.
+1. Introduce and review a dedicated npm manifest and lockfile if a fully locked CI toolchain is required; validate it with clean `npm ci` runs.
+2. Run secret scanning and dependency vulnerability scanning with supported tooling, then review the actual reports.
+3. Complete a manual review of ownership and license compatibility for every bundled asset and any future third-party dependency.
+4. Test supported WordPress, PHP, WooCommerce, browser, RTL/LTR, keyboard, and assistive-technology combinations on a separate staging installation.
+5. Review production hosting, HTTPS, backups, update policy, payment provider, and WooCommerce configuration independently of the theme.
 
 ## Current conclusion
 
-No obvious theme-level request handler or remote data-exfiltration behavior was found in the reviewed source. The mutable CI dependency references remain a material hardening gap. The current passing GitHub Actions run demonstrates the configured tests passed; it does not establish that the theme is secure or production-ready.
+The reviewed theme source showed no obvious custom request handler or remote data-exfiltration behavior. GitHub Actions, primary CI packages, and WordPress test plugins now use pinned versions. Transitive npm dependencies remain unlocked, and secret/dependency scans have not been completed. Passing GitHub Actions demonstrates only that the configured tests passed; it does not establish that the theme is secure or production-ready.
 
 The repository must remain private unless a separate explicit publication decision is made.
