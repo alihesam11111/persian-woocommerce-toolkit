@@ -78,6 +78,7 @@ jobs:
           npx --yes @wordpress/env run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
           npx --yes @wordpress/env run cli wp option update woocommerce_coming_soon no
           npx --yes @wordpress/env run cli wp eval '$product = new WC_Product_Simple(); $product->set_name( "PWT Smoke Product" ); $product->set_slug( "pwt-smoke-product" ); $product->set_regular_price( "19.99" ); $product->set_status( "publish" ); $product->set_catalog_visibility( "visible" ); $product->save(); echo "Created WooCommerce product ID: " . $product->get_id() . "\\n"; foreach ( array( "cart" => array( "سبد خرید", "[woocommerce_cart]", "cart" ), "checkout" => array( "تسویه حساب", "[woocommerce_checkout]", "checkout" ), "myaccount" => array( "حساب کاربری", "[woocommerce_my_account]", "my-account" ) ) as $key => $page_data ) { $existing = wc_get_page_id( $key ); $page_args = array( "post_title" => $page_data[0], "post_name" => $page_data[2], "post_content" => $page_data[1], "post_status" => "publish", "post_type" => "page" ); if ( $existing > 0 ) { $page_args["ID"] = $existing; $page_id = wp_update_post( $page_args, true ); } else { $page_id = wp_insert_post( $page_args, true ); } if ( is_wp_error( $page_id ) || ! $page_id ) { fwrite( STDERR, "Could not create WooCommerce page: " . $key . "\\n" ); exit( 1 ); } update_option( "woocommerce_" . $key . "_page_id", $page_id ); } update_option( "woocommerce_enable_myaccount_registration", "yes" ); update_option( "woocommerce_enable_guest_checkout", "yes" ); update_option( "permalink_structure", "/%postname%/" ); flush_rewrite_rules();'
+          npx --yes @wordpress/env run cli wp term create product_cat "PWT Smoke Category" --slug=pwt-smoke-category --porcelain
       - name: Verify front page HTTP response
         run: |
           for attempt in {1..10}; do
@@ -117,6 +118,11 @@ jobs:
             await page.goto('http://localhost:8888/', { waitUntil: 'networkidle' });
             const direction = await page.locator('html').getAttribute('dir');
             if (direction !== 'rtl') throw new Error('Homepage is not rendered RTL.');
+            const categoryCount = page.locator('.product-category .count').first();
+            if (!(await categoryCount.count())) throw new Error('WooCommerce category count fixture is missing.');
+            const categoryCountStyle = await categoryCount.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color }));
+            if (categoryCountStyle.background !== 'rgba(0, 0, 0, 0)') throw new Error('WooCommerce category count still has a filled background.');
+            if (categoryCountStyle.color !== 'rgb(32, 35, 42)') throw new Error('WooCommerce category count does not inherit the theme text color.');
             let overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
             if (overflow) throw new Error('Desktop layout has horizontal overflow.');
             await page.setViewportSize({ width: 390, height: 844 });
