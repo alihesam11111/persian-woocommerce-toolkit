@@ -1,9 +1,25 @@
 # Security Policy
 
-Do not disclose exploitable details in a public issue. Until a private security contact is configured, contact the repository owner through their verified GitHub account.
+## Supported versions
 
-Include a concise description, reproduction steps, impact, and a suggested mitigation if known. Do not include customer data, passwords, API keys, access tokens, or production database dumps.
+Security fixes are currently accepted for the latest code on the `main` branch. No older release series is designated as supported yet.
 
-Only the current development branch is maintained at this stage.
+## Reporting a vulnerability
 
-Keep WordPress, WooCommerce, PHP, and deployment dependencies updated. Escape output, validate and sanitize input, and check capabilities and nonces for future state-changing actions. Never commit secrets or environment-specific configuration.
+Please do not publish exploitable vulnerability details in a public issue or pull request.
+
+Use GitHub's private vulnerability reporting feature for this repository if it is enabled. If private reporting is unavailable, contact the repository maintainer through the contact method listed on the maintainer's GitHub profile and request a private security-reporting channel.
+
+Include:
+- A concise description of the affected component and impact.
+- Reproduction steps or a minimal proof of concept that does not expose real user data.
+- The affected commit, WordPress/PHP/WooCommerce versions, and relevant configuration.
+- Any suggested mitigation, if known.
+
+Do not include passwords, API keys, customer data, production database dumps, or other secrets in a report.
+
+## Project security boundaries
+
+This is a WordPress theme focused on presentation. Authentication, authorization, payment processing, pricing, supplier integrations, and other business-critical workflows should remain in appropriately maintained plugins or services.
+
+A successful automated test run is not a security audit. Security reports are reviewed by the maintainer; no response-time SLA is currently promised.
