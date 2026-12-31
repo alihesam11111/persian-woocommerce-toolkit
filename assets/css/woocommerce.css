@@ -27,3 +27,6 @@
 .woocommerce nav.woocommerce-pagination ul li span.current{background:var(--pwt-color-accent);color:#fff}
 .woocommerce .woocommerce-form-login,.woocommerce .woocommerce-form-register{max-width:38rem;padding:1.25rem;background:#fff;border:1px solid var(--pwt-color-border);border-radius:var(--pwt-radius)}
 @media(max-width:700px){.woocommerce div.product div.images,.woocommerce div.product div.summary{width:100%;float:none}.woocommerce table.shop_table_responsive tr td::before{font-weight:700}}
+
+/* Keep WooCommerce category product counts consistent with the theme palette. */
+.woocommerce ul.products li.product-category .count{background:transparent;color:inherit;font-size:.85em;font-weight:400}
