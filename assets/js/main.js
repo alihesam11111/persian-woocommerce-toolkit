@@ -13,7 +13,7 @@
     navigation.classList.toggle('is-open', !expanded);
   });
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') { closeMenu(); toggle.focus(); }
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); }
   });
   document.addEventListener('click', function (event) {
     if (!navigation.contains(event.target) && !toggle.contains(event.target)) { closeMenu(); }
