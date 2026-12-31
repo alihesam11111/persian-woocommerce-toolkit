@@ -54,31 +54,31 @@ jobs:
         with:
           node-version: '24'
       - name: Start isolated WordPress environment
-        run: npx --yes @wordpress/env start
+        run: npx --yes @wordpress/env@12.4.1 start
       - name: Activate the theme and verify WooCommerce
         run: |
-          npx --yes @wordpress/env run cli wp theme activate persian-woocommerce-toolkit
-          npx --yes @wordpress/env run cli wp eval 'if (!class_exists("WooCommerce")) { fwrite(STDERR, "WooCommerce did not load.\\n"); exit(1); } $theme = wp_get_theme(); if ($theme->get_stylesheet() !== "persian-woocommerce-toolkit") { fwrite(STDERR, "Unexpected active theme.\\n"); exit(1); } echo "Theme and WooCommerce loaded successfully.\\n";'
+          npx --yes @wordpress/env@12.4.1 run cli wp theme activate persian-woocommerce-toolkit
+          npx --yes @wordpress/env@12.4.1 run cli wp eval 'if (!class_exists("WooCommerce")) { fwrite(STDERR, "WooCommerce did not load.\\n"); exit(1); } $theme = wp_get_theme(); if ($theme->get_stylesheet() !== "persian-woocommerce-toolkit") { fwrite(STDERR, "Unexpected active theme.\\n"); exit(1); } echo "Theme and WooCommerce loaded successfully.\\n";'
       - name: Diagnose active theme files
         run: |
-          npx --yes @wordpress/env run cli wp eval '$theme = wp_get_theme(); echo "Stylesheet: " . $theme->get_stylesheet() . "\\n"; echo "Theme root: " . get_theme_root( $theme->get_stylesheet() ) . "\\n"; echo "Theme directory: " . get_stylesheet_directory() . "\\n"; foreach ( array( "functions.php", "single.php", "readme.txt", "style.css" ) as $file ) { echo $file . ": " . ( file_exists( get_stylesheet_directory() . "/" . $file ) ? "present" : "MISSING" ) . "\\n"; }'
+          npx --yes @wordpress/env@12.4.1 run cli wp eval '$theme = wp_get_theme(); echo "Stylesheet: " . $theme->get_stylesheet() . "\\n"; echo "Theme root: " . get_theme_root( $theme->get_stylesheet() ) . "\\n"; echo "Theme directory: " . get_stylesheet_directory() . "\\n"; foreach ( array( "functions.php", "single.php", "readme.txt", "style.css" ) as $file ) { echo $file . ": " . ( file_exists( get_stylesheet_directory() . "/" . $file ) ? "present" : "MISSING" ) . "\\n"; }'
       - name: Ensure Theme Check is installed and active
         run: |
-          npx --yes @wordpress/env run cli wp plugin list --format=table
-          npx --yes @wordpress/env run cli wp plugin is-active theme-check.latest-stable || npx --yes @wordpress/env run cli wp plugin activate theme-check.latest-stable
-          npx --yes @wordpress/env run cli wp plugin get theme-check.latest-stable --field=version
-          npx --yes @wordpress/env run cli wp cli has-command theme-check
+          npx --yes @wordpress/env@12.4.1 run cli wp plugin list --format=table
+          npx --yes @wordpress/env@12.4.1 run cli wp plugin is-active theme-check.latest-stable || npx --yes @wordpress/env@12.4.1 run cli wp plugin activate theme-check.latest-stable
+          npx --yes @wordpress/env@12.4.1 run cli wp plugin get theme-check.latest-stable --field=version
+          npx --yes @wordpress/env@12.4.1 run cli wp cli has-command theme-check
       - name: Create disposable shop and product fixtures
         run: |
-          npx --yes @wordpress/env run cli wp language core install fa_IR
-          npx --yes @wordpress/env run cli wp site switch-language fa_IR
-          npx --yes @wordpress/env run cli wp option update blogname "فروشگاه آزمایشی"
-          npx --yes @wordpress/env run cli wp option update blogdescription "پیش‌نمایش آزمایشی قالب فارسی و ووکامرس"
-          SHOP_ID=$(npx --yes @wordpress/env run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
-          npx --yes @wordpress/env run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
-          npx --yes @wordpress/env run cli wp option update woocommerce_coming_soon no
-          npx --yes @wordpress/env run cli wp eval '$product = new WC_Product_Simple(); $product->set_name( "PWT Smoke Product" ); $product->set_slug( "pwt-smoke-product" ); $product->set_regular_price( "19.99" ); $product->set_status( "publish" ); $product->set_catalog_visibility( "visible" ); $product->save(); echo "Created WooCommerce product ID: " . $product->get_id() . "\\n"; foreach ( array( "cart" => array( "سبد خرید", "[woocommerce_cart]", "cart" ), "checkout" => array( "تسویه حساب", "[woocommerce_checkout]", "checkout" ), "myaccount" => array( "حساب کاربری", "[woocommerce_my_account]", "my-account" ) ) as $key => $page_data ) { $existing = wc_get_page_id( $key ); $page_args = array( "post_title" => $page_data[0], "post_name" => $page_data[2], "post_content" => $page_data[1], "post_status" => "publish", "post_type" => "page" ); if ( $existing > 0 ) { $page_args["ID"] = $existing; $page_id = wp_update_post( $page_args, true ); } else { $page_id = wp_insert_post( $page_args, true ); } if ( is_wp_error( $page_id ) || ! $page_id ) { fwrite( STDERR, "Could not create WooCommerce page: " . $key . "\\n" ); exit( 1 ); } update_option( "woocommerce_" . $key . "_page_id", $page_id ); } update_option( "woocommerce_enable_myaccount_registration", "yes" ); update_option( "woocommerce_enable_guest_checkout", "yes" ); update_option( "permalink_structure", "/%postname%/" ); flush_rewrite_rules();'
-          npx --yes @wordpress/env run cli wp term create product_cat "PWT Smoke Category" --slug=pwt-smoke-category --porcelain
+          npx --yes @wordpress/env@12.4.1 run cli wp language core install fa_IR
+          npx --yes @wordpress/env@12.4.1 run cli wp site switch-language fa_IR
+          npx --yes @wordpress/env@12.4.1 run cli wp option update blogname "فروشگاه آزمایشی"
+          npx --yes @wordpress/env@12.4.1 run cli wp option update blogdescription "پیش‌نمایش آزمایشی قالب فارسی و ووکامرس"
+          SHOP_ID=$(npx --yes @wordpress/env@12.4.1 run cli wp post create --post_type=page --post_status=publish --post_title="PWT Smoke Shop" --porcelain)
+          npx --yes @wordpress/env@12.4.1 run cli wp option update woocommerce_shop_page_id "$SHOP_ID"
+          npx --yes @wordpress/env@12.4.1 run cli wp option update woocommerce_coming_soon no
+          npx --yes @wordpress/env@12.4.1 run cli wp eval '$product = new WC_Product_Simple(); $product->set_name( "PWT Smoke Product" ); $product->set_slug( "pwt-smoke-product" ); $product->set_regular_price( "19.99" ); $product->set_status( "publish" ); $product->set_catalog_visibility( "visible" ); $product->save(); echo "Created WooCommerce product ID: " . $product->get_id() . "\\n"; foreach ( array( "cart" => array( "سبد خرید", "[woocommerce_cart]", "cart" ), "checkout" => array( "تسویه حساب", "[woocommerce_checkout]", "checkout" ), "myaccount" => array( "حساب کاربری", "[woocommerce_my_account]", "my-account" ) ) as $key => $page_data ) { $existing = wc_get_page_id( $key ); $page_args = array( "post_title" => $page_data[0], "post_name" => $page_data[2], "post_content" => $page_data[1], "post_status" => "publish", "post_type" => "page" ); if ( $existing > 0 ) { $page_args["ID"] = $existing; $page_id = wp_update_post( $page_args, true ); } else { $page_id = wp_insert_post( $page_args, true ); } if ( is_wp_error( $page_id ) || ! $page_id ) { fwrite( STDERR, "Could not create WooCommerce page: " . $key . "\\n" ); exit( 1 ); } update_option( "woocommerce_" . $key . "_page_id", $page_id ); } update_option( "woocommerce_enable_myaccount_registration", "yes" ); update_option( "woocommerce_enable_guest_checkout", "yes" ); update_option( "permalink_structure", "/%postname%/" ); flush_rewrite_rules();'
+          npx --yes @wordpress/env@12.4.1 run cli wp term create product_cat "PWT Smoke Category" --slug=pwt-smoke-category --porcelain
       - name: Verify front page HTTP response
         run: |
           for attempt in {1..10}; do
@@ -90,7 +90,7 @@ jobs:
           grep -qi 'dir="rtl"' front-page.html
       - name: Verify WooCommerce shop HTTP response
         run: |
-          npx --yes @wordpress/env run cli wp eval '$products = wc_get_products( array( "limit" => 10, "status" => "publish", "return" => "ids" ) ); echo "Published product IDs: " . implode( ",", $products ) . "\\n"; if ( ! $products ) { fwrite( STDERR, "WooCommerce product query returned no products.\\n" ); exit( 1 ); }'
+          npx --yes @wordpress/env@12.4.1 run cli wp eval '$products = wc_get_products( array( "limit" => 10, "status" => "publish", "return" => "ids" ) ); echo "Published product IDs: " . implode( ",", $products ) . "\\n"; if ( ! $products ) { fwrite( STDERR, "WooCommerce product query returned no products.\\n" ); exit( 1 ); }'
           for attempt in {1..10}; do
             if curl --location --fail --silent --show-error "http://localhost:8888/?post_type=product" -o shop.html; then break; fi
             sleep 2
@@ -104,7 +104,7 @@ jobs:
           fi
       - name: Capture previews and run browser smoke tests
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright@1.66.1
           npx playwright install --with-deps chromium
           npx playwright screenshot --browser chromium --viewport-size="1200,900" http://localhost:8888/ screenshot.png
           npx playwright screenshot --browser chromium --viewport-size="390,844" http://localhost:8888/ mobile-preview.png
@@ -194,7 +194,7 @@ jobs:
           NODE
       - name: Run WordPress Theme Check
         run: |
-          npx --yes @wordpress/env run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json || true
+          npx --yes @wordpress/env@12.4.1 run cli wp theme-check run persian-woocommerce-toolkit --format=json > theme-check.json || true
           node -e '
             const fs = require("node:fs");
             const report = JSON.parse(fs.readFileSync("theme-check.json", "utf8"));
@@ -226,7 +226,7 @@ jobs:
           retention-days: 7
       - name: Stop isolated WordPress environment
         if: always()
-        run: npx --yes @wordpress/env stop
+        run: npx --yes @wordpress/env@12.4.1 stop
 
   theme-package:
     name: Build installable theme ZIP
