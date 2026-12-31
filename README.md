@@ -3,7 +3,7 @@
 A clean, accessible, RTL-ready WordPress and WooCommerce starter theme.
 یک نقطه شروع سبک و توسعه‌پذیر برای ساخت فروشگاه‌های فارسی و راست‌چین.
 
-> **License:** GNU General Public License v2 or later (`GPL-2.0-or-later`). See [LICENSE](LICENSE). The repository remains private until a separate publication decision.
+> **License:** GNU General Public License v2 or later (`GPL-2.0-or-later`). See [LICENSE](LICENSE). The repository is publicly available. Contributions and redistribution are governed by the GPL-2.0-or-later license.
 
 ## Included
 - RTL-friendly WordPress theme foundations and standard templates.
