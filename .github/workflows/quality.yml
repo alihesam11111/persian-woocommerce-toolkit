@@ -128,9 +128,16 @@ jobs:
             await toggle.click();
             if (await toggle.getAttribute('aria-expanded') !== 'true') throw new Error('Mobile menu did not expand.');
             if (!(await navigation.isVisible())) throw new Error('Expanded mobile navigation is not visible.');
+            if (await toggle.getAttribute('aria-controls') !== 'pwt-navigation') throw new Error('Mobile menu aria-controls does not match the navigation landmark.');
+            if (!(await page.locator('#pwt-navigation').count())) throw new Error('Mobile navigation target is missing.');
             await page.keyboard.press('Escape');
             if (await toggle.getAttribute('aria-expanded') !== 'false') throw new Error('Escape did not close the mobile menu.');
             if (await navigation.isVisible()) throw new Error('Mobile navigation remained visible after Escape.');
+            await page.locator('body').evaluate(el => { const heading = document.querySelector('.pwt-hero h1'); if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); } });
+            const focusedBeforeEscape = await page.evaluate(() => document.activeElement);
+            await page.keyboard.press('Escape');
+            const focusWasStolen = await page.evaluate(() => document.activeElement.classList.contains('pwt-menu-toggle'));
+            if (focusWasStolen) throw new Error('Escape stole focus while the mobile menu was already closed.');
             const searchResponse = await page.goto('http://localhost:8888/?s=pwt-smoke-query', { waitUntil: 'networkidle' });
             if (!searchResponse || searchResponse.status() !== 200) throw new Error('Search page HTTP check failed.');
             if (!(await page.locator('div.pwt-content-main').count())) throw new Error('Search template content container is missing.');
