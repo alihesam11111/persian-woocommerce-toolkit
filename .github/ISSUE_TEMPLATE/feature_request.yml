@@ -1,0 +1,36 @@
+name: پیشنهاد قابلیت
+description: پیشنهاد بهبود عمومی پوسته یا سازگاری WooCommerce
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: مسئله یا نیاز
+      description: چه مشکلی را می‌خواهید حل کنید؟
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: راهکار پیشنهادی
+      description: توضیح دهید قابلیت چگونه باید کار کند.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: بخش مرتبط
+      options:
+        - RTL و چندزبانه
+        - دسترس‌پذیری
+        - قالب‌ها و ظاهر
+        - WooCommerce
+        - مستندات و توسعه
+        - سایر
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: راهکارهای جایگزین یا نمونه‌ها
