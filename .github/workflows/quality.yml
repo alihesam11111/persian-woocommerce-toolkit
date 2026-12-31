@@ -120,9 +120,9 @@ jobs:
             if (direction !== 'rtl') throw new Error('Homepage is not rendered RTL.');
             const categoryCount = page.locator('.product-category .count').first();
             if (!(await categoryCount.count())) throw new Error('WooCommerce category count fixture is missing.');
-            const categoryCountStyle = await categoryCount.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color }));
+            const categoryCountStyle = await categoryCount.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color, linkColor: getComputedStyle(el.closest('a')).color }));
             if (categoryCountStyle.background !== 'rgba(0, 0, 0, 0)') throw new Error('WooCommerce category count still has a filled background.');
-            if (categoryCountStyle.color !== 'rgb(32, 35, 42)') throw new Error('WooCommerce category count does not inherit the theme text color.');
+            if (categoryCountStyle.color !== categoryCountStyle.linkColor) throw new Error('WooCommerce category count does not inherit its category link color.');
             let overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
             if (overflow) throw new Error('Desktop layout has horizontal overflow.');
             await page.setViewportSize({ width: 390, height: 844 });
