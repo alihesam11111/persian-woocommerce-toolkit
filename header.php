@@ -20,8 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <a class="pwt-brand__text" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
 <?php } ?>
 </div>
-<button class="pwt-menu-toggle" type="button" aria-controls="pwt-primary-menu" aria-expanded="false"><span class="screen-reader-text"><?php esc_html_e( 'باز و بسته کردن فهرست', 'persian-woocommerce-toolkit' ); ?></span><span aria-hidden="true">☰</span></button>
-<nav class="pwt-navigation" aria-label="<?php esc_attr_e( 'فهرست اصلی', 'persian-woocommerce-toolkit' ); ?>">
+<button class="pwt-menu-toggle" type="button" aria-controls="pwt-navigation" aria-expanded="false"><span class="screen-reader-text"><?php esc_html_e( 'باز و بسته کردن فهرست', 'persian-woocommerce-toolkit' ); ?></span><span aria-hidden="true">☰</span></button>
+<nav id="pwt-navigation" class="pwt-navigation" aria-label="<?php esc_attr_e( 'فهرست اصلی', 'persian-woocommerce-toolkit' ); ?>">
 <?php wp_nav_menu( array( 'theme_location' => 'primary', 'menu_id' => 'pwt-primary-menu', 'container' => false, 'fallback_cb' => false ) ); ?>
 </nav></div></header>
 <main id="pwt-main" class="pwt-main">
