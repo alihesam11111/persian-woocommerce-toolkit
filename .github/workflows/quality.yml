@@ -198,13 +198,27 @@ jobs:
           node -e '
             const fs = require("node:fs");
             const report = JSON.parse(fs.readFileSync("theme-check.json", "utf8"));
-            const blocking = report.filter(item => item.type === "REQUIRED");
-            if (blocking.length) {
-              console.error("Blocking Theme Check findings:");
-              for (const item of blocking) console.error("- " + item.value);
+            if (!Array.isArray(report)) {
+              console.error("Theme Check returned an unexpected report format.");
               process.exit(1);
             }
-            console.log("Theme Check completed with no REQUIRED findings.");
+            const counts = report.reduce((result, item) => {
+              const type = item && typeof item.type === "string" ? item.type : "UNKNOWN";
+              result[type] = (result[type] || 0) + 1;
+              return result;
+            }, {});
+            console.log("Theme Check finding counts: " + JSON.stringify(counts));
+            for (const item of report) {
+              const type = item && typeof item.type === "string" ? item.type : "UNKNOWN";
+              const value = item && typeof item.value === "string" ? item.value : JSON.stringify(item);
+              console.log("[" + type + "] " + value);
+            }
+            const blocking = report.filter(item => item.type === "REQUIRED");
+            if (blocking.length) {
+              console.error("Blocking Theme Check findings: " + blocking.length);
+              process.exit(1);
+            }
+            console.log("Theme Check completed with no REQUIRED findings; non-blocking findings are listed above.");
           '
       - name: Upload visual preview screenshots
         if: always()
