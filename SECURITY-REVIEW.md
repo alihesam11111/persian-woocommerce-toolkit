@@ -1,11 +1,14 @@
 # Source-level security and supply-chain review
 
-Review date: 2026-12-31  
-Reviewed revision: `4ed963a5decefa877cd07b7b892d8bca7d5b3216`
+Review date: 2027-01-01  
+Reviewed source baseline: `4ed963a5decefa877cd07b7b892d8bca7d5b3216`  
+Repository status checked: public repository, default branch `main`.
 
 ## Scope
 
-This is a manual source review of the theme files and the GitHub Actions workflow at the revision above. It is not a penetration test, a dependency vulnerability scan, a secret-scanning result, or a certification of production security.
+This is a manual source review of the theme files and the GitHub Actions workflow at the stated source baseline. It is not a penetration test, a dependency vulnerability scan, a secret-scanning result, or a certification of production security.
+
+The public repository is `alihesam11111/persian-woocommerce-toolkit`. This public-release authorization applies only to this generic toolkit. The separate commercial Easy Bizy repository and its business rules, customer/supplier data, pricing logic, accounting, procurement, and inventory workflows must remain private and must not be copied here.
 
 ## Findings
 
@@ -21,7 +24,7 @@ This is a manual source review of the theme files and the GitHub Actions workflo
 ### CI and dependency-chain controls
 
 - GitHub Actions are pinned to verified full commit SHAs in `.github/workflows/quality.yml`; the upstream release labels are retained as comments.
-- The CI command-line tools are pinned to `@wordpress/env@12.4.1` and `playwright@1.66.1`.
+- The CI command-line tools are invoked using pinned top-level versions `@wordpress/env@12.4.1` and `playwright@1.66.1`.
 - The isolated WordPress test environment pins WooCommerce to `11.4.2` and Theme Check to `20260901` via versioned WordPress.org plugin archives.
 - Dependabot is configured for weekly GitHub Actions dependency update proposals.
 - The repository does not yet have an npm manifest/lockfile for the CI tools. Their transitive npm dependency trees are therefore not fully locked, and Dependabot is not configured for npm in this repository.
@@ -39,6 +42,6 @@ These controls reduce mutable top-level inputs but do not prove that dependencie
 
 ## Current conclusion
 
-The reviewed theme source showed no obvious custom request handler or remote data-exfiltration behavior. GitHub Actions, primary CI packages, and WordPress test plugins now use pinned versions. Transitive npm dependencies remain unlocked, and secret/dependency scans have not been completed. Passing GitHub Actions demonstrates only that the configured tests passed; it does not establish that the theme is secure or production-ready.
+The reviewed theme source showed no obvious custom request handler or remote data-exfiltration behavior. GitHub Actions, primary CI packages, and WordPress test plugins use pinned versions. Transitive npm dependencies remain unlocked, and secret/dependency scans have not been completed. Passing GitHub Actions demonstrates only that the configured tests passed; it does not establish that the theme is secure or production-ready.
 
-The repository must remain private unless a separate explicit publication decision is made.
+The generic toolkit repository is intentionally public under the maintainer's authorization. Keep all private Easy Bizy material and business logic outside this repository.
